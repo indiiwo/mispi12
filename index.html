@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР12: Объекты JavaScript - Date и Array</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .date-section {
+            background: #e8f4fc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .date-display {
+            font-size: 20px;
+            color: #2c3e50;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        .array-section {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 12px 24px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            margin-right: 10px;
+            border-radius: 4px;
+            background: #4CAF50;
+            color: white;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        #reset {
+            background: #f44336;
+        }
+        #reset:hover {
+            background: #d32f2f;
+        }
+        .result {
+            background: #2196F3;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 18px;
+            margin-top: 20px;
+            border-radius: 4px;
+        }
+        .array-items {
+            margin: 15px 0;
+            padding: 10px;
+            background: #fff;
+            border-radius: 4px;
+            border: 1px dashed #ccc;
+        }
+    </style>
+</head>
+<body>
+    <h2>Лабораторная работа №12</h2>
+    <h3>Объекты JavaScript: Date и Array</h3>
+    
+    <!-- Часть 1: Приветствие с использованием Date и Array -->
+    <div class="date-section">
+        <h4>Часть 1: Текущая дата и время</h4>
+        <div class="date-display" id="currentDate"></div>
+    </div>
+    
+    <!-- Часть 2: Работа с массивом -->
+    <div class="array-section">
+        <h4>Часть 2: Поиск максимального элемента в массиве</h4>
+        
+        <form id="arrayForm">
+            <div class="form-group">
+                <label>Введите элементы массива через запятую:</label>
+                <input type="text" id="arrayInput" placeholder="Пример: 5, 12, 8, 3, 25, 1">
+            </div>
+            
+            <div class="form-group">
+                <div class="array-items" id="arrayDisplay">
+                    Массив будет отображен здесь
+                </div>
+            </div>
+            
+            <div>
+                <button type="button" id="findMax">Найти максимум</button>
+                <button type="button" id="reset">Сбросить</button>
+            </div>
+        </form>
+        
+        <div class="result" id="resultMessage"></div>
+    </div>
+
+    <script>
+        // ========== ЧАСТЬ 1: Объект Date и Array ==========
+        
+        // Массивы для названий дней недели и месяцев
+        const daysOfWeek = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
+        const months = ["января", "февраля", "марта", "апреля", "мая", "июня", 
+                       "июля", "августа", "сентября", "октября", "ноября", "декабря"];
+        
+        // Функция для форматирования приветствия
+        function formatGreeting() {
+            const now = new Date(); // Создаем объект Date
+            
+            // Получаем компоненты даты
+            const day = now.getDate();
+            const month = months[now.getMonth()];
+            const year = now.getFullYear();
+            const dayOfWeek = daysOfWeek[now.getDay()];
+            
+            // Получаем время с ведущими нулями
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            // Формируем строку приветствия
+            return `Сегодня - ${day} ${month} ${year} года, ${hours}:${minutes}:${seconds}, ${dayOfWeek}`;
+        }
+        
+        // Отображаем приветствие
+        document.getElementById('currentDate').textContent = formatGreeting();
+        
+        // Обновляем время каждую секунду
+        setInterval(() => {
+            document.getElementById('currentDate').textContent = formatGreeting();
+        }, 1000);
+        
+        // ========== ЧАСТЬ 2: Объект Array ==========
+        
+        // Получаем элементы
+        const arrayInput = document.getElementById('arrayInput');
+        const arrayDisplay = document.getElementById('arrayDisplay');
+        const findMaxBtn = document.getElementById('findMax');
+        const resetBtn = document.getElementById('reset');
+        const resultMessage = document.getElementById('resultMessage');
+        
+        let numbersArray = []; // Массив для хранения чисел
+        
+        // Функция для отображения массива
+        function displayArray() {
+            if (numbersArray.length === 0) {
+                arrayDisplay.textContent = "Массив пуст";
+                arrayDisplay.style.color = "#999";
+            } else {
+                arrayDisplay.innerHTML = `Массив: [${numbersArray.join(', ')}]`;
+                arrayDisplay.style.color = "#000";
+            }
+        }
+        
+        // Функция для поиска максимального элемента
+        function findMaxInArray(arr) {
+            if (arr.length === 0) {
+                return null; // Массив пуст
+            }
+            
+            // Используем Math.max для нахождения максимума
+            return Math.max(...arr);
+            
+            // Альтернатива: цикл
+            // let max = arr[0];
+            // for (let i = 1; i < arr.length; i++) {
+            //     if (arr[i] > max) {
+            //         max = arr[i];
+            //     }
+            // }
+            // return max;
+        }
+        
+        // Обработчик кнопки "Найти максимум"
+        findMaxBtn.addEventListener('click', function() {
+            const inputValue = arrayInput.value.trim();
+            
+            // Проверка ввода
+            if (!inputValue) {
+                resultMessage.textContent = "Введите элементы массива!";
+                resultMessage.style.background = '#f44336';
+                return;
+            }
+            
+            try {
+                // Преобразуем строку в массив чисел
+                numbersArray = inputValue.split(',')
+                    .map(item => parseFloat(item.trim()))
+                    .filter(num => !isNaN(num));
+                
+                if (numbersArray.length === 0) {
+                    resultMessage.textContent = "Нет корректных чисел!";
+                    resultMessage.style.background = '#f44336';
+                    return;
+                }
+                
+                // Отображаем массив
+                displayArray();
+                
+                // Находим максимальный элемент
+                const maxValue = findMaxInArray(numbersArray);
+                
+                // Выводим результат
+                resultMessage.textContent = `Максимальный элемент: ${maxValue}`;
+                resultMessage.style.background = '#2196F3';
+                
+                // Выводим в консоль для отладки
+                console.log("Массив:", numbersArray);
+                console.log("Максимальный элемент:", maxValue);
+                console.log("Использован метод Math.max():", Math.max(...numbersArray));
+                
+            } catch (error) {
+                resultMessage.textContent = "Ошибка при обработке данных!";
+                resultMessage.style.background = '#f44336';
+                console.error("Ошибка:", error);
+            }
+        });
+        
+        // Обработчик кнопки "Сбросить"
+        resetBtn.addEventListener('click', function() {
+            arrayInput.value = '';
+            numbersArray = [];
+            displayArray();
+            resultMessage.textContent = '';
+        });
+        
+        // Обновление отображения массива при вводе
+        arrayInput.addEventListener('input', function() {
+            const inputValue = this.value.trim();
+            
+            if (inputValue) {
+                try {
+                    numbersArray = inputValue.split(',')
+                        .map(item => parseFloat(item.trim()))
+                        .filter(num => !isNaN(num));
+                    displayArray();
+                } catch (e) {
+                    // Игнорируем ошибки при вводе
+                }
+            } else {
+                numbersArray = [];
+                displayArray();
+            }
+        });
+        
+        // Инициализация при загрузке
+        window.onload = function() {
+            displayArray();
+            arrayInput.focus();
+            
+            // Автозаполнение для тестирования
+            arrayInput.value = "5, 12, 8, 3, 25, 1, 17";
+            numbersArray = [5, 12, 8, 3, 25, 1, 17];
+            displayArray();
+        };
+    </script>
+</body>
+</html>
